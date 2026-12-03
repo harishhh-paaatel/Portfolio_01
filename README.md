@@ -63,8 +63,3 @@ Shown once per browser session (and skipped for reduced motion). Markup is `#gat
 ## Browser support
 
 The site works in current Chrome, Edge, Firefox and Safari, on both desktop and mobile. If JavaScript is disabled, the page still renders and only Image 1 is shown.
-
-## Credits
-
-- Concept and requirements: *Sri Tech — Interactive Hero Reveal Guide*.
-- Fonts: [Outfit](https://fonts.google.com/specimen/Outfit) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), both under the SIL Open Font License.
