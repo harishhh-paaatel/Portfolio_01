@@ -4,7 +4,7 @@ Personal portfolio of **K G Harish Patel**, Software Engineer Intern (Python •
 
 - No framework and no build step: plain HTML, CSS and JavaScript.
 - Works on any static host. On GitHub Pages it is served from the `/Portfolio_01/` subpath, so all asset paths are relative.
-- No external requests: fonts are self-hosted, no analytics.
+- Fonts are self-hosted. Microsoft Clarity analytics run on the published GitHub Pages site.
 
 ## Project structure
 

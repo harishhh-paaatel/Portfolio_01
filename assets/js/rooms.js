@@ -169,10 +169,17 @@
       var href = l.href === 'profile' ? D.profile.github : l.href;
       return '<a class="pc__link" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(l.label) + ' <i aria-hidden="true">↗</i></a>';
     }).join('');
+    var meta = p.period ? p.kicker + ' · ' + p.period : p.kicker;
+    var note = p.note ? '<p class="pc__note">' + esc(p.note) + '</p>' : '';
+    var contributions = note;
+    if (p.points && p.points.length) {
+      var list = '<ul>' + p.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      contributions = '<div class="pc__more"><h3>' + (team ? 'Details' : 'What I did') + '</h3>' + list + note + '</div>';
+    }
     return '<article class="pc' + (i % 2 ? ' pc--flip' : '') + (team ? ' pc--team' : '') + (solo ? ' pc--solo' : '') + (up ? ' pc--upcoming' : '') + '" data-project="' + p.id + '" data-status="' + p.status + '">' +
       '<div class="pc__in">' +
         '<div class="pc__info">' +
-          '<p class="pc__meta">' + esc(p.kicker) + '</p>' +
+          '<p class="pc__meta">' + esc(meta) + '</p>' +
           '<h2 class="pc__t">' + esc(p.title) + '</h2>' +
           '<p class="pc__badges"><span class="pc__status pc__status--' + p.status + '">' + esc(STATUS[p.status] || p.status) + '</span><span class="pc__type">' + esc(p.type) + '</span></p>' +
           roleHtml +
@@ -181,8 +188,7 @@
           (p.problem ? '<div class="pc__prob"><h3>Problem</h3><p>' + esc(p.problem) + '</p></div>' : '') +
           (p.stack && p.stack.length ? '<ul class="pc__tags" aria-label="Technologies">' + chips(p.stack) + '</ul>' : '') +
           (p.outcomes && p.outcomes.length ? '<div class="pc__out"><h3>Verified outcomes</h3><ul>' + p.outcomes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
-          (p.points && p.points.length ? '<details class="pc__more"><summary>' + (team ? 'Details' : 'What I did') + '</summary><ul>' + p.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-            (p.note ? '<p class="pc__note">' + esc(p.note) + '</p>' : '') + '</details>' : (p.note ? '<p class="pc__note">' + esc(p.note) + '</p>' : '')) +
+          contributions +
           (up ? '<p class="pc__note">Planned: not yet built, completed or deployed.</p>' : '') +
           links +
         '</div>' +
