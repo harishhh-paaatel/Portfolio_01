@@ -96,7 +96,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* =========================================================== loader */
 .loader { position: fixed; inset: 0; z-index: 800; display: none; background: var(--dark); color: #fff; overflow: hidden; transition: opacity .9s var(--ease), transform 1s var(--ease), visibility 0s 1s; }
 .has-loader .loader { display: block; animation: failsafe .4s 6s forwards; }
-.loader.is-done { opacity: 0; transform: translateY(-6%) scale(1.02); visibility: hidden; }
+.loader.is-done { opacity: 0; transform: translateY(-6%) scale(1.02); visibility: hidden; pointer-events: none; }
 @keyframes failsafe { to { opacity: 0; visibility: hidden; } }
 .loader__glow { position: absolute; inset: 0; background: radial-gradient(40vw 40vw at 0% 85%, rgba(150, 70, 30, .35), transparent 70%), radial-gradient(35vw 35vw at 100% 70%, rgba(110, 100, 90, .22), transparent 70%); }
 .loader__top { position: absolute; top: 26px; left: 26px; right: 26px; display: flex; justify-content: space-between; gap: 12px; font: 500 11px var(--sans); color: rgba(255, 255, 255, .7); }
@@ -444,7 +444,7 @@ button.chip:hover { background: var(--glass-hover); }
 .gate__skip:hover { background: #fff; color: #17120F; }
 .gate.is-open .gate__skip, .gate.is-open .gate__btn { pointer-events: none; opacity: 0; }
 .gate.is-done { opacity: 0; transition: opacity .6s; pointer-events: none; }
-@media (max-width: 700px) { .gate { --dur: 1.9s; perspective: 900px; } .gate.is-open .gate__panel--l { transform: rotateY(-92deg); } .gate.is-open .gate__panel--r { transform: rotateY(92deg); } .gate__ui { top: 14%; } }
+@media (max-width: 700px) { .gate { --dur: 1.9s; width: 100dvw; height: 100dvh; perspective: 900px; } .gate.is-open .gate__panel--l { transform: rotateY(-92deg); } .gate.is-open .gate__panel--r { transform: rotateY(92deg); } .gate__ui { top: 14%; } }
 @media (prefers-reduced-motion: reduce) { .gate { display: none; } .gate-closed .hero { transform: none; filter: none; } .gate-closed .hdr { opacity: 1; } }
 
 /* =========================================================== portrait: greyscale base, colour under the pointer */
