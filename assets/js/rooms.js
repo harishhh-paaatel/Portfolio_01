@@ -299,9 +299,11 @@
       history.pushState({ room: id }, '', '#room/' + id); pushed = true;
       settle();
     } });
-    tl.to(c.handle, { rotation: 16, duration: 0.3 * k, ease: 'power2.out', transformOrigin: '0% 50%' })
+    // lever handle: pivots on its rosette (right end), is pushed DOWN, the latch gives, then the door swings
+    tl.to(c.handle, { rotation: -34, duration: 0.32 * k, ease: 'power2.out', transformOrigin: '100% 50%' })
+      .to(c.leaf, { rotationY: -4, duration: 0.22 * k, ease: 'power1.out' }, 0.42 * k)
+      .to(c.leaf, { rotationY: -108, duration: 1.6 * k, ease: 'power3.inOut' }, 0.7 * k)
       .to(c.glow, { opacity: 1, scale: 1.2, duration: 1.1 * k, ease: 'power1.in' }, 0.25 * k)
-      .to(c.leaf, { rotationY: -108, duration: 1.7 * k, ease: 'power3.inOut' }, 0.35 * k)
       .to(c.door, { '--lit': 1, duration: 1 * k }, 0.4 * k)
       .to(c.cam, { scale: c.scale, duration: 1.9 * k, ease: 'power3.in' }, 1.0 * k)
       .to(c.wall, { filter: 'brightness(.93)', duration: 1.2 * k }, 1.0 * k)
@@ -325,7 +327,7 @@
     d.el.style.visibility = 'hidden';
     g.set(c.cam, { transformOrigin: c.cx + 'px ' + c.cy + 'px', scale: c.scale, opacity: 1 });
     g.set(c.leaf, { transformOrigin: '0% 50%', rotationY: -108 });
-    g.set(c.handle, { rotation: 16, transformOrigin: '0% 50%' });
+    g.set(c.handle, { rotation: -34, transformOrigin: '100% 50%' });
     g.set(c.glow, { opacity: 1, scale: 1.2 });
     c.door.style.setProperty('--lit', 1);
     tl = g.timeline({ onComplete: function () {
@@ -338,8 +340,9 @@
     } });
     tl.to(rooms, { autoAlpha: 0, scale: 1.05, duration: 0.8 * k, ease: 'power2.in' }, 0)
       .to(c.cam, { scale: 1, duration: 1.8 * k, ease: 'power3.out' }, 0.45 * k)
-      .to(c.leaf, { rotationY: 0, duration: 1.2 * k, ease: 'power3.inOut' }, 1.5 * k)
-      .to(c.handle, { rotation: 0, duration: 0.35 * k, ease: 'power2.out' }, 2.5 * k)
+      .to(c.leaf, { rotationY: -6, duration: 1.0 * k, ease: 'power3.inOut' }, 1.5 * k)
+      .to(c.leaf, { rotationY: 0, duration: 0.22 * k, ease: 'power2.in' }, 2.5 * k)       // door meets the frame
+      .to(c.handle, { rotation: 0, duration: 0.6 * k, ease: 'elastic.out(1, 0.45)', transformOrigin: '100% 50%' }, 2.7 * k)  // latch clicks, lever springs back
       .to(c.glow, { opacity: 0, duration: 0.9 * k }, 1.7 * k);
   }
 

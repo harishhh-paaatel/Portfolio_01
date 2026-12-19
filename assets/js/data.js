@@ -13,7 +13,7 @@ window.PORTFOLIO = {
     email: 'kgharishpatel@gmail.com',
     github: 'https://github.com/harishhh-paaatel',
     linkedin: 'https://www.linkedin.com/in/kg-harish-patel',
-    resume: 'assets/KG_Harish_Patel_Resume.pdf'
+    resume: 'https://drive.google.com/file/d/1srxwv5ymp2qazNAvmDR4SzTveto4RVE4/view?usp=sharing'
   },
 
   skills: [
@@ -42,36 +42,49 @@ window.PORTFOLIO = {
   projects: [
     {
       id: 'libcheck', category: 'software', type: 'Full-stack web application', kicker: 'Web application',
-      period: 'Dec 2025',
       title: 'LibCheck — Full-Stack Library Management System',
-      links: [{ label: 'GitHub profile', href: 'profile' }],
+      links: [{ label: 'View on GitHub', href: 'https://github.com/harishhh-paaatel/LibCheck' }],
       role: 'Individual',
       status: 'completed',
-      summary: 'A three-tier library management app: a JavaScript interface, a FastAPI REST API and a SQLite database, with every endpoint documented in OpenAPI.',
-      stack: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'JavaScript'],
+      summary: 'A library management system with a FastAPI REST API, SQLite database and a plain JavaScript frontend. Members search and reserve books, and librarians run the circulation desk.',
+      stack: ['Python', 'FastAPI', 'SQLAlchemy 2', 'SQLite', 'Alembic', 'JavaScript', 'Docker'],
       points: [
-        'Designed a 3-tier app (JavaScript UI, FastAPI REST API, SQLite) across 4 modules, documenting every endpoint in OpenAPI.',
-        'Designed a normalized SQLAlchemy schema with ACID transactions to keep loan and fine records consistent.',
-        'Secured the API with JWT authentication and role-based access control, adding audit logging for every state change.',
-        'Shipped 7 features, including smart search, analytics and email notifications, backed by unit and integration tests.'
+        'Built a REST API with FastAPI, SQLAlchemy 2, SQLite and Alembic migrations, with a plain HTML, CSS and JavaScript frontend.',
+        'Added member, librarian and admin roles with Argon2 password hashing, 30-minute tokens and lockout after 5 wrong passwords.',
+        'Implemented borrowing, renewals, returns, fines and a reservation queue with a 24-hour collection window.',
+        'Added ranked search that handles partial words and small typos, plus analytics, email reminders and an audit log of every change.'
       ],
-      outcomes: ['4 modules and 7 user-facing features shipped end to end', 'Every endpoint documented in OpenAPI'],
       art: 'books'
     },
     {
       id: 'graphrag', category: 'software', type: 'Backend service · LLM pipeline', kicker: 'Backend · LLM service',
-      period: 'Aug 2026',
       title: 'GraphRAG Knowledge System',
       links: [{ label: 'View on GitHub', href: 'https://github.com/harishhh-paaatel/GraphRAG-Knowledge-System' }],
       role: 'Individual',
       status: 'completed',
       summary: 'A FastAPI service that combines vector and graph search over documents. Combined retrieval reached 100% Recall@3 at 30 ms.',
-      stack: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'FAISS', 'NetworkX', 'React', 'Docker Compose'],
+      stack: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'FAISS', 'NetworkX', 'Sentence-Transformers', 'React', 'TypeScript', 'Docker'],
       points: [
         'Stored source records in SQLite and built rebuildable FAISS vector and NetworkX graph indexes.',
         'Combined vector search and breadth-first graph traversal with Reciprocal Rank Fusion. Graph search alone reached 68.8% Recall@3.',
         'Returned partial results on subsystem failure and used thread-safe index snapshots and asynchronous background jobs.',
         'Verified the service with 1,500+ automated tests and packaged the FastAPI backend and React interface with Docker Compose.'
+      ],
+      art: 'graph'
+    },
+    {
+      id: 'adsight', category: 'software', type: 'Full-stack analytics dashboard', kicker: 'Web application · Analytics',
+      title: 'AdSight — Campaign Analytics & Optimization Platform',
+      links: [{ label: 'View on GitHub', href: 'https://github.com/harishhh-paaatel/adsight-campaign-analytics' }],
+      role: 'Individual',
+      status: 'completed',
+      summary: 'A full-stack campaign analytics and optimization dashboard built on simulated ad-platform data, with budget pacing, rule-based recommendations and CSV reports.',
+      stack: ['Angular', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Alembic', 'ECharts', 'Docker'],
+      points: [
+        'Built an Angular dashboard with KPI cards, trend charts, campaign, keyword and conversion views on a FastAPI and PostgreSQL backend.',
+        'Added budget pacing alerts and 13 deterministic, rule-based optimization recommendations.',
+        'Exports 7 CSV reports and a printable report view.',
+        'All data is simulated by a mock provider. It is not connected to, or affiliated with, any ad platform.'
       ],
       art: 'graph'
     },
@@ -89,7 +102,6 @@ window.PORTFOLIO = {
     },
     {
       id: 'wan-video', category: 'ai', type: 'Local generative AI system', kicker: 'AI video generation · Built for my internship company',
-      period: 'Oct 2026',
       title: 'Local GPU-Powered AI Video Generation System',
       role: 'Individual',
       status: 'completed',
@@ -100,15 +112,13 @@ window.PORTFOLIO = {
         'Integrated Wan 2.0 into a local video generation workflow.',
         'Generation runs on the available local GPU, not on a cloud platform.',
         'No per-generation credit requirement.',
-        'Built for a practical company use case: advertising and promotional content.',
-        'Independently developed.'
+        'Built for a practical company use case: advertising and promotional content.'
       ],
       note: 'Speed and output depend on the GPU available. No benchmarks are claimed.',
       art: 'video'
     },
     {
       id: 'lora', category: 'ai', type: 'LLM fine-tuning study', kicker: 'LLM research',
-      period: 'Jul 2026',
       title: 'LoRA / QLoRA LLM Fine-Tuning & Benchmarking',
       links: [{ label: 'View on GitHub', href: 'https://github.com/harishhh-paaatel/LLM-Fine-Tuning-LoRA-QLoRA' }],
       role: 'Individual',
@@ -155,7 +165,6 @@ window.PORTFOLIO = {
     },
     {
       id: 'pcb-defect', category: 'embedded', type: 'Internship project · vision on edge hardware', kicker: 'Internship · ProEmbSys Technologies',
-      period: 'Sep 2026 — Present',
       title: 'Real-time PCB Defect Inspection',
       status: 'ongoing',
       summary: 'A real-time vision system that detects four PCB defect classes and is profiled for latency, FPS, memory and energy on constrained hardware.',
@@ -171,12 +180,11 @@ window.PORTFOLIO = {
     },
     {
       id: 'drone', category: 'embedded', type: 'Simulation · 3D reconstruction', kicker: 'Drone navigation',
-      period: 'Jun 2026',
       title: 'DroneSwim — Drone Navigation & 3D Reconstruction',
       links: [{ label: 'View on GitHub', href: 'https://github.com/harishhh-paaatel/dronetwin' }],
       status: 'completed',
       summary: 'An AirSim drone simulator with three flight modes that captures depth and color images for 3D reconstruction in Open3D.',
-      stack: ['Python', 'AirSim', 'OpenCV', 'Open3D'],
+      stack: ['Python', 'AirSim', 'OpenCV', 'Open3D', 'NumPy', 'Pygame'],
       points: [
         'Implemented depth-based obstacle avoidance, a state-machine explorer and gamepad control.',
         'Split depth frames into three regions and added a 1.5-second cooldown to prevent the explorer from oscillating between states.',
@@ -221,7 +229,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      year: '2023', period: 'Sep 2023 — Aug 2027 (expected)',
+      year: '2023', period: 'Sep 2023 — June 2027 (expected)',
       title: 'B.E. in Computer Science and Engineering', org: 'Maharaja Institute of Technology, Mysore',
       points: ['Relevant coursework: Data Structures & Algorithms, Analysis & Design of Algorithms, Machine Learning, Operating Systems, Computer Architecture, DBMS (SQL), OOP.']
     }
