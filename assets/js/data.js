@@ -13,7 +13,7 @@ window.PORTFOLIO = {
     email: 'kgharishpatel@gmail.com',
     github: 'https://github.com/harishhh-paaatel',
     linkedin: 'https://www.linkedin.com/in/kg-harish-patel',
-    resume: 'https://drive.google.com/file/d/1srxwv5ymp2qazNAvmDR4SzTveto4RVE4/view?usp=sharing'
+    resume: 'https://drive.google.com/file/d/14ylrHrEkwWLMHypyvPmKAjQSWUyaSI0F/view?usp=sharing'
   },
 
   skills: [
